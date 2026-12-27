@@ -72,6 +72,7 @@ figcaption{font-weight:600;margin-bottom:8px}
 
 .about{padding:clamp(60px,7vw,110px) var(--pad);display:grid;grid-template-columns:1fr 1.5fr;gap:30px clamp(28px,6vw,96px)}
 .about h2{grid-column:1/-1}
+.bio img{max-width:420px;margin-bottom:24px}
 .bio p{font-size:19px;margin-bottom:16px;max-width:42ch}
 .cv h3{font-size:21px;font-weight:800;margin:30px 0 10px}.cv h3:first-child{margin-top:0}
 .jobs{list-style:none;padding:0}
