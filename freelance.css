@@ -107,7 +107,6 @@ footer{padding-top:26px}
 .zoom .f-bar{padding:12px var(--pad) 18px;margin:0}.zoom p{flex:1;color:var(--soft);font-size:1rem}
 
 @media(max-width:900px){
- .top nav a.keep{display:block}
  main>.f-hero{min-height:0;padding-top:88px}
  .f-hero h1{font-size:13.2vw;line-height:.98;white-space:normal}
  .f-top{grid-template-columns:minmax(0,1fr);gap:28px}.f-pics{width:100%;order:-1;margin-top:-2vw}

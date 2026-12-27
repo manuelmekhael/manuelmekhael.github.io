@@ -60,6 +60,11 @@ $('#z-shut').onclick = () => zoom.close();
 $('img', zoom).onclick = () => zoom.close();
 zoom.addEventListener('keydown', e => { if (e.key === 'ArrowRight') zoomTo(set, z + 1); if (e.key === 'ArrowLeft') zoomTo(set, z - 1); });
 
+/* The menu on phones */
+const menu = $('#menu');
+$('#all').onclick = () => menu.showModal();
+menu.addEventListener('click', e => { if (e.target.closest('a,.shut')) menu.close(); });
+
 /* The floating button steps aside once the closing panel or the form is on screen; the dunes dim behind the reading */
 const float = $('.float'), cta = $('.f-cta'), start = $('.f-say .btn');
 function onScroll() {

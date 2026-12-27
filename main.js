@@ -37,7 +37,7 @@ let open = 0, at = 0, homeY = 0;
 function build(p) {
   const d = P[p], n = d.slides.length, next = p % 11 + 1;
   page.innerHTML = `
-  <div class="p-head"><a class="back" href="#work">Back to projects</a>
+  <a class="back" href="#work">Back to projects</a><div class="p-head">
     <h1 tabindex="-1">${d.name}</h1><p class="kind">${d.kind}</p><p class="text">${d.text}</p><p class="note">${NOTE}</p></div>
   <div class="viewer" role="group" aria-label="${d.name} slides">
     <ol class="track" tabindex="0" aria-label="Slides, use the arrow keys">${d.slides.map((s, i) => `<li><img src="${slideSrc(p, s)}" width="1600" height="900" ${i ? 'loading="lazy" ' : ''}alt="${d.name}, slide ${i + 1} of ${n}"></li>`).join('')}</ol>
@@ -138,6 +138,12 @@ document.fonts.ready.then(fit); addEventListener('resize', fit); addEventListene
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#dots a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id)); }), { rootMargin: '-50% 0px -50% 0px' });
 $$('.scr').forEach(s => seen.observe(s));
 new IntersectionObserver(([e]) => $('#dots').classList.toggle('on', e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe($('#work'));
+/* On phones the four AI steps are tiles: a tap swaps the short line for the full text, one tile at a time */
+$('.steps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = b.getAttribute('aria-expanded') !== 'true';
+  $$('.steps button').forEach(x => x.setAttribute('aria-expanded', x === b && on));
+});
 /* The dunes fade behind long reading sections */
 const dim = () => { const a = $('#ai').getBoundingClientRect(), c = $('#contact').getBoundingClientRect(); document.body.style.setProperty('--dim', open ? .5 : a.top < innerHeight * .6 && c.top > innerHeight * .5 ? .78 : 0); };
 addEventListener('scroll', dim, { passive: true }); addEventListener('hashchange', () => setTimeout(dim, 60));
