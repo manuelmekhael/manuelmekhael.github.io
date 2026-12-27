@@ -33,7 +33,7 @@ document.addEventListener('input', e => { const c = e.target.closest('.cmp'); if
 
 /* Project page */
 const home = $('#home'), page = $('#project');
-let open = 0, at = 0, homeY = 0;
+let open = 0, at = 0, homeY = null;
 function build(p) {
   const d = P[p], n = d.slides.length, next = p % 11 + 1;
   page.innerHTML = `
@@ -97,7 +97,7 @@ function route(first) {
     document.body.classList.toggle('in-project', !!p);
     document.title = (p ? P[p].name + ' | ' : '') + 'Manuel Samuel Mekhael, Presentation Designer';
     if (p) { build(p); window.goatcounter?.count?.({ path: 'project: ' + P[p].name, title: P[p].name, event: true }); scrollTo({ top: 0, behavior: 'instant' }); if (!first) $('h1', page).focus({ preventScroll: true }); }
-    else { page.innerHTML = ''; dispatchEvent(new Event('homeshown')); if (was && location.hash === '#work') scrollTo({ top: homeY, behavior: 'instant' }); else scrollToHash(); }
+    else { page.innerHTML = ''; dispatchEvent(new Event('homeshown')); if (was && homeY !== null && location.hash === '#work') scrollTo({ top: homeY, behavior: 'instant' }); else scrollToHash(); }
   };
   const from = was ? $('.track li img', page) : onScreen(p);
   if (first || calm || !document.startViewTransition) return swap();
